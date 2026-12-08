@@ -1,0 +1,6 @@
+[environment]
+python-version = "3.9"
+extra-paths = ["src"]
+
+[analysis]
+allowed-unresolved-imports = ["capstone.**"]

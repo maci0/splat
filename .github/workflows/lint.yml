@@ -48,9 +48,9 @@ jobs:
       - name: ruff
         run: ruff check .
 
-  mypy_splat_checks:
+  ty_splat_checks:
     runs-on: ubuntu-latest
-    name: mypy splat lib
+    name: ty splat lib
     steps:
     - name: Checkout repo
       uses: actions/checkout@main
@@ -62,17 +62,17 @@ jobs:
 
     - name: Install Dependencies
       run: |
-        pip install mypy
+        pip install ty==1.3.0
         pip install -r requirements.txt
         pip install types-PyYAML
         pip install -e .
 
-    - name: mypy splat lib
-      run: mypy --show-column-numbers --hide-error-context src/splat
+    - name: ty splat lib
+      run: ty check src/splat
 
-  mypy_programs_checks:
+  ty_programs_checks:
     runs-on: ubuntu-latest
-    name: mypy splat programs
+    name: ty splat programs
     steps:
     - name: Checkout repo
       uses: actions/checkout@main
@@ -84,9 +84,9 @@ jobs:
 
     - name: Install Dependencies
       run: |
-        pip install mypy
+        pip install ty==1.3.0
         pip install -r requirements.txt
         pip install types-PyYAML
 
-    - name: mypy
-      run: mypy --show-column-numbers --hide-error-context *.py
+    - name: ty
+      run: ty check *.py

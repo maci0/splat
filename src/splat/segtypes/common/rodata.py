@@ -41,7 +41,11 @@ class CommonSegRodata(CommonSegData):
             return None
 
         func = next(iter(rodata_sym.contextSym.referenceFunctions))
-        text_segment = self.parent.get_subsegment_for_ram(func.vram)
+        from .group import CommonSegGroup
+
+        parent = self.parent
+        assert isinstance(parent, CommonSegGroup)
+        text_segment = parent.get_subsegment_for_ram(func.vram)
 
         if text_segment is None or not text_segment.is_text():
             return None

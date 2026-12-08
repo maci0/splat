@@ -225,7 +225,7 @@ class N64SegGfx(CommonSegCodeSubsegment):
         gfxd_printf(self.format_sym_name(sym))
         return 1
 
-    def light_handler(self, addr, count):
+    def light_handler(self, addr, count=None):
         sym = self.get_symbol(
             addr,
             in_segment=False,
@@ -318,6 +318,8 @@ class N64SegGfx(CommonSegCodeSubsegment):
         # TODO terrible guess at the size we'll need - improve this
         outb = bytes([0] * segment_length * 100)
         outbuf = gfxd_output_buffer(outb, len(outb))
+        if outbuf is None:
+            raise MemoryError("gfxd did not allocate an output buffer")
 
         gfxd_target(self.get_gfxd_target())
         gfxd_endian(

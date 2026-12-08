@@ -529,8 +529,9 @@ def dump_symbols() -> None:
             if s.segment is not None:
                 f.write(f",{s.segment.name}")
                 subsegment = None
-                if hasattr(s.segment, "get_subsegment_for_ram"):
-                    subsegment = s.segment.get_subsegment_for_ram(s.vram_start)
+                get_subsegment = getattr(s.segment, "get_subsegment_for_ram", None)
+                if callable(get_subsegment):
+                    subsegment = get_subsegment(s.vram_start)
                 if subsegment is not None:
                     f.write(f",{subsegment.name},{subsegment.type}")
                 else:

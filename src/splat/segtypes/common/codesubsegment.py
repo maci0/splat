@@ -116,7 +116,6 @@ class CommonSegCodeSubsegment(Segment):
         assert func_spim.vram is not None
         assert func_spim.vramEnd is not None
         assert self.spim_section is not None
-        self.parent: CommonSegCode = self.parent
 
         symbols.create_symbol_from_spim_symbol(
             self.get_most_parent(), self, func_spim.contextSym, force_in_segment=True
@@ -152,10 +151,12 @@ class CommonSegCodeSubsegment(Segment):
 
         assert isinstance(self.rom_start, int)
 
+        parent = self.parent
+        assert isinstance(parent, CommonSegCode)
         spim_section = self.spim_section.get_section()
         for in_file_offset in spim_section.fileBoundaries:
-            if not self.parent.reported_file_split:
-                self.parent.reported_file_split = True
+            if not parent.reported_file_split:
+                parent.reported_file_split = True
 
                 # Look up for the last symbol in this boundary
                 sym_addr = 0

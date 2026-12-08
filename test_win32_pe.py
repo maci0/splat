@@ -3148,13 +3148,14 @@ class Win32ExactEncodingInheritanceTest(unittest.TestCase):
 
             obj.yaml = {}
             # Use a simple namespace as parent — it just needs a .yaml attr.
-            import types
+            from types import SimpleNamespace
+            from unittest.mock import patch
 
-            obj.parent = types.SimpleNamespace(yaml={"exact_encoding": True})  # type: ignore[assignment]
-            self.assertTrue(obj.exact_encoding)  # type: ignore[attr-defined]
+            with patch.object(obj, "parent", SimpleNamespace(yaml={"exact_encoding": True})):
+                self.assertTrue(obj.exact_encoding)  # type: ignore[attr-defined]
 
-            obj.yaml = {"exact_encoding": False}
-            self.assertFalse(obj.exact_encoding)  # type: ignore[attr-defined]
+                obj.yaml = {"exact_encoding": False}
+                self.assertFalse(obj.exact_encoding)  # type: ignore[attr-defined]
 
 
 class CreateConfigRejectionTest(unittest.TestCase):

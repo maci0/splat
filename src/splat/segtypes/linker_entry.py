@@ -2,7 +2,8 @@ import os
 import re
 from functools import cache
 from pathlib import Path
-from typing import Dict, List, OrderedDict, Set, Tuple, Union, Optional
+from collections import OrderedDict
+from typing import Dict, List, Set, Tuple, Union, Optional
 
 from ..util import options, log
 

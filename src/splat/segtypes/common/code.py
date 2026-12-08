@@ -137,16 +137,16 @@ class CommonSegCode(CommonSegGroup):
 
         return ret
 
-    def parse_subsegments(self, segment_yaml) -> List[Segment]:
+    def parse_subsegments(self, yaml) -> List[Segment]:
         ret: List[Segment] = []
 
-        if "subsegments" not in segment_yaml:
+        if "subsegments" not in yaml:
             if not self.parent:
                 log.error(
                     f"No subsegments provided in top-level code segment {self.name}"
                 )
             return ret
-        yaml_subsegments = segment_yaml["subsegments"]
+        yaml_subsegments = yaml["subsegments"]
 
         base_segments: OrderedDict[str, Segment] = OrderedDict()
         prev_start: Optional[int] = None

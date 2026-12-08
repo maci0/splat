@@ -3,6 +3,7 @@
 import difflib
 import filecmp
 import importlib.util
+import os
 import shutil
 from pathlib import Path
 import spimdisasm
@@ -31,14 +32,14 @@ class Testing(unittest.TestCase):
 
     def get_same_files(self, dcmp: filecmp.dircmp, out: List[Tuple[str, str, str]]):
         for name in dcmp.same_files:
-            out.append((name, dcmp.left, dcmp.right))
+            out.append((name, os.fsdecode(dcmp.left), os.fsdecode(dcmp.right)))
 
         for sub_dcmp in dcmp.subdirs.values():
             self.get_same_files(sub_dcmp, out)
 
     def get_diff_files(self, dcmp: filecmp.dircmp, out: List[Tuple[str, str, str]]):
         for name in dcmp.diff_files:
-            out.append((name, dcmp.left, dcmp.right))
+            out.append((name, os.fsdecode(dcmp.left), os.fsdecode(dcmp.right)))
 
         for sub_dcmp in dcmp.subdirs.values():
             self.get_diff_files(sub_dcmp, out)
@@ -47,7 +48,7 @@ class Testing(unittest.TestCase):
         self, dcmp: filecmp.dircmp, out: List[Tuple[str, str, str]]
     ):
         for name in dcmp.left_only:
-            out.append((name, dcmp.left, dcmp.right))
+            out.append((name, os.fsdecode(dcmp.left), os.fsdecode(dcmp.right)))
 
         for sub_dcmp in dcmp.subdirs.values():
             self.get_left_only_files(sub_dcmp, out)
@@ -56,7 +57,7 @@ class Testing(unittest.TestCase):
         self, dcmp: filecmp.dircmp, out: List[Tuple[str, str, str]]
     ):
         for name in dcmp.right_only:
-            out.append((name, dcmp.left, dcmp.right))
+            out.append((name, os.fsdecode(dcmp.left), os.fsdecode(dcmp.right)))
 
         for sub_dcmp in dcmp.subdirs.values():
             self.get_right_only_files(sub_dcmp, out)
